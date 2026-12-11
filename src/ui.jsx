@@ -194,7 +194,7 @@ const footerGroups = [
   ["Products", products.map(p => [p.name, "/products/" + p.slug])],
   ["Platform", [["Platform overview", "/platform"], ["Why HazardPath", "/why-change"], ["Solutions", "/solutions"], ["Pricing", "/pricing"], ["Evaluation", "/evaluation"], ["Simulated demo", "/demo"]]],
   ["Resources", [["Resource library", "/resources"], ["Example capital memo", "/resources/example-capital-memo"], ["Results & evidence", "/results"], ["Data & permissions", "/platform/data-and-integrations"], ["Trust & limitations", "/trust"]]],
-  ["Company", [["About HazardPath", "/company"], ["Consultant channel", "/partners/consultants"], ["Contact", "/contact"], ["Request a demo", "/request-demo"], ["Workspace access", "/sign-in"]]],
+  ["Company", [["About HazardPath", "/company"], ["Team", "/team/"], ["Consultant channel", "/partners/consultants"], ["Contact", "/contact"], ["Request a demo", "/request-demo"], ["Workspace access", "/sign-in"]]],
 ];
 export function Footer() {
   return (

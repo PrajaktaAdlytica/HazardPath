@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import React, { useState, useRef, useEffect } from "react";
 import {
   ArrowRight,
@@ -545,6 +546,7 @@ export default function Home() {
         </a>
       </section>
       <FAQ />
+      <Team />
       <FinalCTA />
     </>
   );

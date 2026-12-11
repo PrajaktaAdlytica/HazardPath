@@ -10,6 +10,7 @@ import "lenis/dist/lenis.css";
 import { Header, Footer, PageHero, A } from "./ui";
 import Home from "./Home";
 import Intro from "./Intro";
+import { Team } from "./Team";
 import Demo from "./Demo";
 import { ValidationPlaybook, DataDictionary } from "./PlanningDetails";
 import { products, contentPages } from "./data";
@@ -36,6 +37,8 @@ function Page() {
   switch (path) {
     case "/":
       return <Home />;
+    case "/team":
+      return <Team standalone />;
     case "/products":
       return <Products />;
     case "/platform":
@@ -95,14 +98,21 @@ export function App() {
             .map((s) => s[0].toUpperCase() + s.slice(1))
             .join(" ") + " | "
         : "") + "HazardPath — A clearer path from hazard to decision";
-    return mountSiteMotion();
+    const cleanup = mountSiteMotion();
+    const frame = location.hash === "#team"
+      ? requestAnimationFrame(() => document.getElementById("team")?.scrollIntoView())
+      : undefined;
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      cleanup?.();
+    };
   }, []);
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      {location.pathname === "/" && <Intro />}
+      {location.pathname === "/" && location.hash !== "#team" && <Intro />}
       <Header />
       <div className="scroll-progress" aria-hidden="true" />
       <main id="main">
